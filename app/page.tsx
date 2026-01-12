@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { FloatingNav } from "@/components/ui/floating-nav";
-import { FeatureAbout } from "@/components/ui/feature-about";
+import { DetailedBio } from "@/components/ui/detailed-bio";
 import { ModernProjectCard } from "@/components/ui/modern-project-card";
 
 // Dynamic import for ScrollExperience to disable SSR
@@ -41,17 +41,17 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-black text-white selection:bg-purple-500 selection:text-white pb-20">
 
-      {/* 1. Navigation (Optional, but user liked the 'Sameer' style, keeping it makes it hybrid premium) */}
+      {/* 1. Navigation */}
       <FloatingNav />
 
-      {/* 2. ScrollTelling Hero (Restored) */}
+      {/* 2. ScrollTelling Hero */}
       <ScrollExperience />
 
-      {/* 3. Modern About Section (From Sameer Style) */}
+      {/* 3. Modern About Section (Enhanced) */}
       <div className="relative z-10 bg-black">
-        <FeatureAbout />
+        <DetailedBio />
 
-        {/* 4. Modern Project Grid (From Sameer Style) */}
+        {/* 4. Modern Project Grid */}
         <section id="projects" className="py-24 px-4 bg-black">
           <div className="max-w-7xl mx-auto">
             <h2 className="text-sm font-bold uppercase tracking-widest text-zinc-500 mb-12 ml-4">Selected Works</h2>
@@ -69,7 +69,7 @@ export default function Home() {
 
         {/* 5. Footer */}
         <footer id="contact" className="py-24 border-t border-white/5 bg-black text-center">
-          <h2 className="text-3xl font-bold text-white mb-8">Let's Build the Future.</h2>
+          <h2 className="text-3xl font-bold text-white mb-8">Let&apos;s Build the Future.</h2>
           <a href="mailto:santhoshmendi369@gmail.com" className="text-zinc-400 hover:text-white transition-colors text-lg">santhoshmendi369@gmail.com</a>
           <p className="mt-8 text-sm text-zinc-700">
             &copy; 2026 Santhosh Mendi.

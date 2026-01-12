@@ -10,6 +10,7 @@ export function CanvasSequence({ progress }: CanvasSequenceProps) {
     const canvasRef = useRef<HTMLCanvasElement>(null);
 
     useEffect(() => {
+        if (typeof window === "undefined") return;
         const canvas = canvasRef.current;
         if (!canvas) return;
 
@@ -55,7 +56,7 @@ export function CanvasSequence({ progress }: CanvasSequenceProps) {
 
             for (let i = 0; i < count; i++) {
                 // Pseudo-random based on index to keep frame consistency
-                const randomFactor = Math.sin(i * 123.45);
+                // const randomFactor = Math.sin(i * 123.45); // Unused
                 const randomAngle = i * ((Math.PI * 2) / count);
 
                 // INTERPOLATION LOGIC

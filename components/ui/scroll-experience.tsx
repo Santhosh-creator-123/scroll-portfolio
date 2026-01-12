@@ -3,11 +3,11 @@
 import { useScroll } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { ScrollCanvas } from "./scroll-canvas";
-import { Overlay } from "./overlay"; // Kept for reference if needed, but we use the driven one below
+// import { Overlay } from "./overlay"; // Removed unused import
 
 export function ScrollExperience() {
-    // 4. Guard browser-only APIs
-    if (typeof window === "undefined") return null;
+    // 4. Guard browser-only APIs - Removed to fix hook rules, hooks must run unconditionally.
+    // if (typeof window === "undefined") return null;
 
     const containerRef = useRef<HTMLDivElement>(null);
     const [progress, setProgress] = useState(0);
@@ -18,6 +18,7 @@ export function ScrollExperience() {
     });
 
     useEffect(() => {
+        if (typeof window === "undefined") return;
         return scrollYProgress.onChange((latest) => {
             setProgress(latest);
         });

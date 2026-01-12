@@ -9,7 +9,7 @@ interface ScrollCanvasProps {
 const FRAME_COUNT = 75;
 
 export function ScrollCanvas({ scrollProgress }: ScrollCanvasProps) {
-    if (typeof window === "undefined") return null;
+    // if (typeof window === "undefined") return null; // Removed to fix hook rules
 
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const [images, setImages] = useState<HTMLImageElement[]>([]);
@@ -17,6 +17,7 @@ export function ScrollCanvas({ scrollProgress }: ScrollCanvasProps) {
 
     // 1. Preload Images
     useEffect(() => {
+        if (typeof window === "undefined") return;
         let loadedCount = 0;
         const loadedImages: HTMLImageElement[] = [];
 
@@ -47,6 +48,7 @@ export function ScrollCanvas({ scrollProgress }: ScrollCanvasProps) {
 
     // 2. Draw Frame
     useEffect(() => {
+        if (typeof window === "undefined") return;
         // If not fully loaded, we can still try to draw available images, but best to wait for at least first few?
         // Let's draw immediately if we have the specific frame, even if sequence not full.
         if (!canvasRef.current || images.length === 0) return;
@@ -79,6 +81,7 @@ export function ScrollCanvas({ scrollProgress }: ScrollCanvasProps) {
 
     // 3. Resize Handler
     useEffect(() => {
+        if (typeof window === "undefined") return;
         const canvas = canvasRef.current;
         if (!canvas) return;
         const dpr = window.devicePixelRatio || 1;
